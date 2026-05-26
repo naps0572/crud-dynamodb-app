@@ -190,3 +190,4 @@ aws s3 rm s3://NOMBRE_DEL_BUCKET --recursive --region us-east-1
 | Errores | Validaciones backend/frontend y respuestas JSON claras |
 | Seguridad | IAM minimo, sin credenciales, S3 privado, HTTPS |
 | Documentacion | Arquitectura, pasos, endpoints, evidencias y limpieza |
+# crud-dynamodb-app
