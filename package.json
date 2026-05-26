@@ -1,0 +1,16 @@
+{
+  "name": "aws-dynamodb-crud-rubrica",
+  "version": "1.0.0",
+  "description": "Aplicacion CRUD serverless en AWS con Lambda, API Gateway, DynamoDB, S3 y CloudFront.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/handler.js && node --check src/validation.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.583.0",
+    "@aws-sdk/lib-dynamodb": "^3.583.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {}
+}

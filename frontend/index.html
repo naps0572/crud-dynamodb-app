@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD AWS DynamoDB</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel form-panel">
+          <div class="brand">
+            <span class="mark">AWS</span>
+            <div>
+              <h1>Inventario DynamoDB</h1>
+              <p>CRUD serverless para productos</p>
+            </div>
+          </div>
+
+          <form id="itemForm" novalidate>
+            <input type="hidden" id="itemId">
+            <input type="hidden" id="itemVersion">
+
+            <label>
+              Nombre
+              <input id="name" name="name" maxlength="120" required placeholder="Ej. Laptop Dell">
+            </label>
+
+            <label>
+              Categoria
+              <input id="category" name="category" maxlength="120" required placeholder="Ej. Tecnologia">
+            </label>
+
+            <div class="two-cols">
+              <label>
+                Precio
+                <input id="price" name="price" min="0" step="0.01" type="number" required placeholder="0.00">
+              </label>
+              <label>
+                Stock
+                <input id="stock" name="stock" min="0" step="1" type="number" required placeholder="0">
+              </label>
+            </div>
+
+            <label>
+              Descripcion
+              <textarea id="description" name="description" maxlength="500" rows="4" placeholder="Detalle opcional"></textarea>
+            </label>
+
+            <div class="actions">
+              <button class="primary" type="submit" id="saveButton">Guardar</button>
+              <button class="ghost" type="button" id="resetButton">Limpiar</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="content">
+          <div class="toolbar">
+            <div>
+              <h2>Productos</h2>
+              <p id="summary">Sincronizando con DynamoDB...</p>
+            </div>
+            <div class="search-row">
+              <input id="search" type="search" placeholder="Buscar">
+              <button id="refreshButton" class="icon-button" title="Actualizar" aria-label="Actualizar">↻</button>
+            </div>
+          </div>
+
+          <div id="alert" class="alert" hidden></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Categoria</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Actualizado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button id="loadMoreButton" class="ghost" type="button" hidden>Cargar mas</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
